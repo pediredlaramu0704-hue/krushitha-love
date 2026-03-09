@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ram ❤️ Krushitha</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+h1{
+font-size:40px;
+}
+
+button{
+background:white;
+color:#ff4d6d;
+border:none;
+padding:15px 25px;
+font-size:18px;
+border-radius:30px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+img{
+max-width:300px;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+.hidden{
+display:none;
+}
+
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+color:white;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<section>
+
+<h1>Ram ❤️ Krushitha</h1>
+
+<p>The Most Beautiful Love Story Ever Written</p>
+
+<button onclick="start()">Start Our Love Story</button>
+
+</section>
+
+
+<section id="story" class="hidden">
+
+<h1>Our Story</h1>
+
+<p>
+
+Krushitha,
+
+Out of billions of people in this world...  
+my heart somehow found **you**.
+
+You are not just my girlfriend.  
+You are my happiness.  
+My peace.  
+My home.
+
+Every moment with you feels like a beautiful dream  
+I never want to wake up from.
+
+And today I just want to say...
+
+</p>
+
+<button onclick="reveal()">Click for a Surprise ❤️</button>
+
+</section>
+
+
+<section id="final" class="hidden">
+
+<h1>I Love You Krushitha 💘</h1>
+
+<p>
+
+No matter where life takes us...
+
+I promise to stand beside you,  
+laugh with you,  
+support you,  
+and love you more every single day.
+
+You are my forever.
+
+— Ram ❤️
+
+</p>
+
+<img src="photo1.jpeg">
+
+</section>
+
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+function start(){
+
+document.getElementById("story").classList.remove("hidden");
+
+document.getElementById("music").play();
+
+window.scrollTo({
+top:window.innerHeight,
+behavior:"smooth"
+})
+
+}
+
+
+function reveal(){
+
+document.getElementById("final").classList.remove("hidden");
+
+window.scrollTo({
+top:window.innerHeight*2,
+behavior:"smooth"
+})
+
+}
+
+
+function createHeart(){
+
+const heart=document.createElement("div")
+
+heart.className="heart"
+
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"%"
+
+heart.style.fontSize=Math.random()*20+10+"px"
+
+heart.style.animationDuration=Math.random()*3+3+"s"
+
+document.querySelector(".hearts").appendChild(heart)
+
+setTimeout(()=>{heart.remove()},5000)
+
+}
+
+setInterval(createHeart,300)
+
+</script>
+
+</body>
+</html>
